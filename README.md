@@ -4,10 +4,10 @@
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark-static.svg">
   <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="MNP1303, Computer Science @ UCL. Building at the intersection of systems, software and design. Seoul / London. The MCL monogram beside a diagram of eleven connected nodes, drawn as both a software architecture and a football passing network.">
+  <img src="assets/hero-light.svg" width="100%" alt="MNP1303, Computer Science @ UCL. Building at the intersection of systems, software and design. London. The MCL monogram beside a diagram of eleven connected nodes, drawn as both a software architecture and a football passing network.">
 </picture>
 
-`MCL / SYSTEMS` &nbsp; **Computer Science @ UCL** · Seoul / London  
+`MCL / SYSTEMS` &nbsp; **Computer Science @ UCL** · London  
 Building at the intersection of systems, software and design.
 
 ## 01 — Selected work
@@ -120,4 +120,4 @@ Git · GitHub Actions · Maven · JUnit · Vitest · node:test · Puppeteer · C
   <img src="assets/monogram-light.svg" width="44" alt="MCL monogram">
 </picture>
 
-<sub>MCL / SYSTEMS · SEOUL / LONDON · This README is generated from [profile.config.json](profile.config.json).</sub>
+<sub>MCL / SYSTEMS · LONDON · This README is generated from [profile.config.json](profile.config.json).</sub>

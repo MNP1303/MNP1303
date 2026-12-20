@@ -93,15 +93,18 @@ export function heroSvg(cfg: ProfileConfig, mode: Mode, animated: boolean): stri
   out.push(text(M, 346, id.role, { class: 'sans ink', 'font-size': 26, 'font-weight': 500 }));
   id.taglineLines.forEach((l, i) => out.push(text(M, 386 + i * 26, l, { class: 'sans muted', 'font-size': 19 })));
 
-  // Seoul / London as a longitude scale.
-  const lonMin = -15;
-  const lonMax = 140;
+  // The cities as ticks on a longitude scale that spans them, with 15° to spare
+  // on each side (one city sits in the middle of a 30° scale).
+  const lons = id.cities.map((c) => c.lon);
+  const lonMin = Math.floor((Math.min(...lons) - 15) / 5) * 5;
+  const lonMax = Math.ceil((Math.max(...lons) + 15) / 5) * 5;
+  const lonStep = lonMax - lonMin > 60 ? 15 : 5;
   const sx0 = M;
   const sx1 = M + col * 6 - 16;
   const sy = 458;
   const lx = (lon: number) => sx0 + ((lon - lonMin) / (lonMax - lonMin)) * (sx1 - sx0);
   const scale: string[] = [line(sx0, sy, sx1, sy)];
-  for (let lon = -15; lon <= 135; lon += 15) scale.push(line(lx(lon), sy - 3, lx(lon), sy));
+  for (let lon = lonMin; lon <= lonMax; lon += lonStep) scale.push(line(lx(lon), sy - 3, lx(lon), sy));
   out.push(`<g class="hair" stroke-opacity=".35">${scale.join('')}</g>`);
   const cities = [...id.cities].sort((a, b) => a.lon - b.lon);
   cities.forEach((c, i) => {

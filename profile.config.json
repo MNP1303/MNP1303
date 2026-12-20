@@ -7,7 +7,6 @@
     "role": "Computer Science @ UCL",
     "taglineLines": ["Building at the intersection of", "systems, software and design."],
     "cities": [
-      { "name": "Seoul", "code": "SEL", "lat": 37.5665, "lon": 126.978 },
       { "name": "London", "code": "LDN", "lat": 51.5074, "lon": -0.1278 }
     ]
   },
