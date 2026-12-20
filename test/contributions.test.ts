@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { deriveModel, type Day, type Snapshot } from '../src/contributions.ts';
+import { cellOf, deriveCalendar, deriveModel, type Day, type Snapshot } from '../src/contributions.ts';
 
 const OPTIONS = { months: 12, similarityThreshold: 0.9, maxSimilarityLinks: 4 };
 
@@ -92,4 +92,34 @@ test('the window ends with the latest month in the snapshot', () => {
 
 test('an empty calendar is an error, not a blank chart', () => {
   assert.throws(() => deriveModel({ login: 'x', fetchedAt: '', source: '', days: [] }, OPTIONS));
+});
+
+test('calendar: Monday-first columns, weekly totals, peak and streak', () => {
+  // 2025-01-01 is a Wednesday, so the first column starts on Monday 30 December 2024.
+  const cal = deriveCalendar(
+    year((d) => {
+      const m = d.getUTCMonth();
+      const day = d.getUTCDate();
+      if (m === 1 && day >= 3 && day <= 9) return 2; // 7-day streak, 3–9 Feb
+      if (m === 5 && day === 20) return 9; // peak
+      if (m === 5 && day === 21) return 9; // tie: the earlier day wins
+      return 0;
+    }),
+  );
+  assert.equal(cal.firstMonday, '2024-12-30');
+  assert.deepEqual(cellOf('2025-01-01', cal.firstMonday), { col: 0, row: 2 });
+  assert.deepEqual(cellOf('2025-01-06', cal.firstMonday), { col: 1, row: 0 });
+  assert.equal(cal.weeks, cellOf('2025-12-31', cal.firstMonday).col + 1);
+  assert.equal(cal.weeklyTotals.reduce((a, b) => a + b, 0), cal.total);
+  assert.equal(cal.total, 7 * 2 + 18);
+  assert.equal(cal.activeDays, 9);
+  assert.deepEqual(cal.peak, { date: '2025-06-20', count: 9 });
+  assert.deepEqual(cal.streak, { start: '2025-02-03', end: '2025-02-09', length: 7 });
+});
+
+test('calendar: a year with no activity has no peak or streak', () => {
+  const cal = deriveCalendar(year(() => 0));
+  assert.equal(cal.peak, null);
+  assert.equal(cal.streak, null);
+  assert.equal(cal.total, 0);
 });

@@ -58,13 +58,15 @@ export function heroSvg(cfg: ProfileConfig, mode: Mode, animated: boolean): stri
   const p = PALETTES[mode];
   const { width: W, height: H } = HERO;
   const id = cfg.identity;
-  const M = 48;
+  // Content runs to the edges so it lines up with the README text column.
+  const M = 1;
+  const TOP = 34;
   const col = (W - M * 2) / 12;
   const top = 76;
   const bottom = 432;
 
   const out: string[] = [];
-  out.push(svgOpen(W, H, `${id.displayName} — ${id.concept}`, heroAlt(cfg), `hero-${mode}`));
+  out.push(svgOpen(W, H, `${id.displayName} — ${id.concept}`, heroAlt(cfg), `hero-${mode}`, TOP));
   out.push(
     baseStyle(
       p,
@@ -72,7 +74,7 @@ export function heroSvg(cfg: ProfileConfig, mode: Mode, animated: boolean): stri
 @keyframes flow{to{stroke-dashoffset:-48}}`,
     ),
   );
-  out.push(`<rect width="${W}" height="${H}" fill="${p.bg}"/>`);
+  out.push(`<rect y="${TOP}" width="${W}" height="${H - TOP}" fill="${p.canvas}"/>`);
 
   // 12-column grid and the two horizontal rules.
   const grid: string[] = [];
@@ -156,11 +158,11 @@ export function heroSvg(cfg: ProfileConfig, mode: Mode, animated: boolean): stri
     const { x, y } = at(k);
     let mark: string;
     if (node.shape === 'square') {
-      mark = `<rect x="${n(x - 6)}" y="${n(y - 6)}" width="12" height="12" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.5"/>`;
+      mark = `<rect x="${n(x - 6)}" y="${n(y - 6)}" width="12" height="12" fill="${p.canvas}" stroke="${p.ink}" stroke-width="1.5"/>`;
     } else if (node.shape === 'core') {
-      mark = `<circle cx="${n(x)}" cy="${n(y)}" r="9" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.5"/><circle cx="${n(x)}" cy="${n(y)}" r="3" fill="${p.ink}"/>`;
+      mark = `<circle cx="${n(x)}" cy="${n(y)}" r="9" fill="${p.canvas}" stroke="${p.ink}" stroke-width="1.5"/><circle cx="${n(x)}" cy="${n(y)}" r="3" fill="${p.ink}"/>`;
     } else {
-      mark = `<circle cx="${n(x)}" cy="${n(y)}" r="6" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.5"/>`;
+      mark = `<circle cx="${n(x)}" cy="${n(y)}" r="6" fill="${p.canvas}" stroke="${p.ink}" stroke-width="1.5"/>`;
     }
     const label = `${String(k + 1).padStart(2, '0')} ${node.label}`;
     return mark + text(x + 12, y - 11, label, { class: 'mono muted', 'font-size': 11 });

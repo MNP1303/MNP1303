@@ -225,3 +225,88 @@ export async function fetchSnapshot(login: string, token: string, now = new Date
     days,
   };
 }
+
+// ── Season calendar ────────────────────────────────────────────────────────
+
+export interface Streak {
+  start: string;
+  end: string;
+  length: number;
+}
+
+export interface CalendarModel {
+  login: string;
+  fetchedAt: string;
+  /** The Monday that starts the first column. */
+  firstMonday: string;
+  /** Every day in the snapshot, oldest first. */
+  days: Day[];
+  /** Number of Monday-first week columns. */
+  weeks: number;
+  weeklyTotals: number[];
+  total: number;
+  activeDays: number;
+  max: number;
+  /** The single busiest day (the earliest one on a tie). */
+  peak: Day | null;
+  /** The longest run of consecutive active days (the earliest one on a tie). */
+  streak: Streak | null;
+}
+
+const DAY_MS = 86_400_000;
+
+/** Column and row of a day in a Monday-first calendar that starts on `firstMonday`. */
+export function cellOf(date: string, firstMonday: string): { col: number; row: number } {
+  const d = parseDay(date);
+  const col = Math.floor((d.getTime() - parseDay(firstMonday).getTime()) / (7 * DAY_MS));
+  return { col, row: mondayIndex(d) };
+}
+
+export function deriveCalendar(snapshot: Snapshot): CalendarModel {
+  const days = [...snapshot.days]
+    .filter((d) => Number.isInteger(d.count) && d.count >= 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (days.length === 0) throw new Error('The snapshot has no days.');
+
+  const first = parseDay(days[0].date);
+  const firstMonday = new Date(first.getTime() - mondayIndex(first) * DAY_MS).toISOString().slice(0, 10);
+  const weeks = cellOf(days[days.length - 1].date, firstMonday).col + 1;
+  const weeklyTotals = new Array<number>(weeks).fill(0);
+
+  let peak: Day | null = null;
+  let best: Streak | null = null;
+  let runStart: string | null = null;
+  let runLength = 0;
+  let prev: Date | null = null;
+  for (const day of days) {
+    weeklyTotals[cellOf(day.date, firstMonday).col] += day.count;
+    if (day.count > 0 && (!peak || day.count > peak.count)) peak = day;
+    const d = parseDay(day.date);
+    const consecutive = prev !== null && d.getTime() - prev.getTime() === DAY_MS;
+    if (day.count > 0) {
+      if (consecutive && runLength > 0) runLength += 1;
+      else {
+        runStart = day.date;
+        runLength = 1;
+      }
+      if (!best || runLength > best.length) best = { start: runStart!, end: day.date, length: runLength };
+    } else {
+      runLength = 0;
+    }
+    prev = d;
+  }
+
+  return {
+    login: snapshot.login,
+    fetchedAt: snapshot.fetchedAt,
+    firstMonday,
+    days,
+    weeks,
+    weeklyTotals,
+    total: days.reduce((a, d) => a + d.count, 0),
+    activeDays: days.filter((d) => d.count > 0).length,
+    max: Math.max(0, ...days.map((d) => d.count)),
+    peak,
+    streak: best,
+  };
+}

@@ -52,11 +52,12 @@ export function networkAlt(model: NetworkModel): string {
 export function networkSvg(model: NetworkModel, mode: Mode, animated: boolean, threshold: number): string {
   const p = PALETTES[mode];
   const { width: W, height: H } = NETWORK;
-  const M = 48;
+  const M = 1;
+  const TOP = 34;
   const months = model.months;
   const count = months.length;
 
-  const x0 = 136;
+  const x0 = 48;
   const y0 = 108;
   const pw = W - M - x0;
   const ph = 300;
@@ -69,14 +70,14 @@ export function networkSvg(model: NetworkModel, mode: Mode, animated: boolean, t
   const pos = (i: number): Point => ({ x: xAt(i), y: yAt(months[i].meanWeekday ?? 3) });
 
   const out: string[] = [];
-  out.push(svgOpen(W, H, `Passing network of ${model.login}'s GitHub contributions`, networkAlt(model), `net-${mode}`));
+  out.push(svgOpen(W, H, `Passing network of ${model.login}'s GitHub contributions`, networkAlt(model), `net-${mode}`, TOP));
   out.push(baseStyle(p));
-  out.push(`<rect width="${W}" height="${H}" fill="${p.bg}"/>`);
+  out.push(`<rect y="${TOP}" width="${W}" height="${H - TOP}" fill="${p.canvas}"/>`);
 
   // Header.
   const updated = model.fetchedAt.slice(0, 10);
   out.push(`<g class="mono" font-size="12">`);
-  out.push(text(M, 56, 'FIG. 02 — PASSING NETWORK', { class: 'ink' }));
+  out.push(text(M, 56, 'FIG. 03 — PASSING NETWORK', { class: 'ink' }));
   out.push(text(M + 552, 56, `CONTRIBUTIONS · ${model.stats.from} → ${model.stats.to}`, { class: 'muted' }));
   out.push(text(W - M, 56, `UPDATED ${updated} UTC`, { class: 'muted', 'text-anchor': 'end' }));
   out.push(`</g>`);

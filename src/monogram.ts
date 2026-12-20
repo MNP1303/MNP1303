@@ -44,7 +44,7 @@ export function monogramSvg(mode: Mode, label = 'MCL'): string {
   const b = size + pad * 1.5;
   return (
     svgOpen(size + pad * 2, size + pad * 2, `${label} monogram`, `An ${label} monogram: an M whose right stem is the spine of a C, with an L nested inside the C and a small blue dot like a ball.`, `mono-${mode}`) +
-    `<rect width="100%" height="100%" fill="${p.bg}"/>` +
+    `<rect width="100%" height="100%" fill="${p.canvas}"/>` +
     tick(a, a, 1, 1) + tick(b, a, -1, 1) + tick(a, b, 1, -1) + tick(b, b, -1, -1) +
     monogramGroup(p, pad, pad, size, label) +
     `</svg>\n`

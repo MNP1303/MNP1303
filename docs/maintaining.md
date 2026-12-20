@@ -11,7 +11,7 @@
 | Toolkit | `toolkit` |
 | Interests | `interests` |
 | Network window and long-ball rules | `network` |
-| Colours and fonts | `src/theme.ts` |
+| Colours and fonts | `src/theme.ts` (`canvas` is GitHub's default page colour, so figures sit on the page without a box) |
 | Monogram geometry | `src/monogram.ts` (drawn by hand for MCL; the label only changes alt text) |
 
 ## Commands
@@ -27,8 +27,8 @@ GITHUB_TOKEN=$(gh auth token) npm run fetch # refresh data/contributions.json
 
 ## What is real and what is decorative
 
-- **Real:** `data/contributions.json` is the public GitHub contribution calendar. In the passing network, node size, node position, day ticks, pass widths, long balls and the statistics are all derived from it in `src/contributions.ts`.
-- **Decorative:** the moving ball in the passing network and the entire hero diagram. They encode nothing.
+- **Real:** `data/contributions.json` is the public GitHub contribution calendar. Everything drawn in FIG. 02 (season calendar: day marks, weekly totals, peak, longest streak) and FIG. 03 (passing network: node size and position, day ticks, passes, long balls, statistics) is derived from it in `src/contributions.ts`.
+- **Decorative:** the scan line in FIG. 02, the moving ball in FIG. 03 and the whole hero diagram (FIG. 01). They encode nothing.
 
 ## Automation
 

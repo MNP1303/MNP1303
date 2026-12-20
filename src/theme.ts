@@ -4,7 +4,11 @@
 export type Mode = 'dark' | 'light';
 
 export interface Palette {
-  bg: string;
+  /**
+   * The page the figures sit on: GitHub's default canvas colour, so a figure
+   * has no visible box around it and runs straight on from the text.
+   */
+  canvas: string;
   ink: string;
   muted: string;
   /** Hairlines: grid, rules, pitch markings. Used with low opacity. */
@@ -17,7 +21,7 @@ export interface Palette {
 
 export const PALETTES: Record<Mode, Palette> = {
   dark: {
-    bg: '#0C0C0E',
+    canvas: '#0d1117',
     ink: '#F4F4F4',
     muted: '#8E8E98',
     line: '#F4F4F4',
@@ -25,7 +29,7 @@ export const PALETTES: Record<Mode, Palette> = {
     accent: '#6F9AFF',
   },
   light: {
-    bg: '#F4F4F4',
+    canvas: '#ffffff',
     ink: '#0C0C0E',
     muted: '#5C5C66',
     line: '#24242A',

@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { loadModel, renderAll } from '../src/build.ts';
+import { loadCalendar, loadModel, renderAll } from '../src/build.ts';
 import { ConfigError, loadConfig, parseConfig, ROOT } from '../src/config.ts';
 
 const cfg = loadConfig();
 const model = loadModel(cfg);
-const files = renderAll(cfg, model);
+const calendar = loadCalendar();
+const files = renderAll(cfg, model, calendar);
 const readme = files.get('README.md')!;
 
 /** Minimal well-formedness check: every tag closes in order. */
@@ -59,7 +60,7 @@ test('static variants do not move; animated ones honour reduced motion', () => {
     if (name.includes('-static')) {
       assert.doesNotMatch(content, /<animate|class="flow"|class="motion"/, name);
     } else {
-      assert.match(content, /<animateMotion/, name);
+      assert.match(content, /<animateMotion|<animateTransform/, name);
       assert.match(content, /prefers-reduced-motion: reduce/, name);
     }
   }
@@ -69,7 +70,9 @@ test('the network graphic and README describe the same real numbers', () => {
   const total = String(model.stats.total);
   assert.ok(readme.includes(`${total} contributions`));
   assert.ok(files.get('assets/network-dark.svg')!.includes(`>${total}<`));
-  assert.match(readme, /\*\*Decorative\.\*\* The moving ball/);
+  assert.ok(files.get('assets/calendar-dark.svg')!.includes(`${calendar.total} contributions`));
+  assert.match(readme, /\*\*Decorative:\*\* the moving ball/);
+  assert.match(readme, /\*\*Decorative:\*\* the scan line/);
 });
 
 test('unset contact details are left out', () => {

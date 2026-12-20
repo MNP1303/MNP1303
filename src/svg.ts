@@ -52,9 +52,10 @@ ${extra}
 </style>`;
 }
 
-export function svgOpen(width: number, height: number, title: string, desc: string, idPrefix: string): string {
+/** Opens an SVG. `top` crops that many units off the top of the drawing. */
+export function svgOpen(width: number, height: number, title: string, desc: string, idPrefix: string, top = 0): string {
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${idPrefix}-title ${idPrefix}-desc">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height - top}" viewBox="0 ${top} ${width} ${height - top}" role="img" aria-labelledby="${idPrefix}-title ${idPrefix}-desc">` +
     `<title id="${idPrefix}-title">${esc(title)}</title><desc id="${idPrefix}-desc">${esc(desc)}</desc>`
   );
 }

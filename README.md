@@ -7,9 +7,6 @@
   <img src="assets/hero-light.svg" width="100%" alt="MNP1303, Computer Science @ UCL. Building at the intersection of systems, software and design. London. The MCL monogram beside a diagram of eleven connected nodes, drawn as both a software architecture and a football passing network.">
 </picture>
 
-`MCL / SYSTEMS` &nbsp; **Computer Science @ UCL** · London  
-Building at the intersection of systems, software and design.
-
 ## 01 — Selected work
 
 ### PAY-R
@@ -84,7 +81,18 @@ TypeScript · React · Next.js · Astro · Tailwind CSS · three.js and React Th
 Git · GitHub Actions · Maven · JUnit · Vitest · node:test · Puppeteer · Checkstyle · SpotBugs · JaCoCo · ESLint · Vite · esbuild  
 <sub>Seen in [chatgpt-bulk-delete](https://github.com/MNP1303/chatgpt-bulk-delete) · [this profile's renderer](https://github.com/MNP1303/MNP1303/tree/main/src)</sub>
 
-## 03 — Passing network
+## 03 — Contributions
+
+Two drawings of the same public contribution calendar, rebuilt every day. Everything is measured except the motion: the scan line and the ball are decoration.
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/calendar-dark-static.svg">
+  <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/calendar-light-static.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/calendar-dark.svg">
+  <img src="assets/calendar-light.svg" width="100%" alt="Season calendar of MNP1303's GitHub contributions from 21 December 2025 to 20 December 2026: 342 contributions on 33 of 365 days; peak 8 December 2026 with 117; longest streak 7 days, 11 December 2026 to 17 December 2026. Each day is a mark in Monday-first weeks, a square sized by contributions or a dot for none, with weekly totals as bars underneath. A line sweeping across the animated version is decorative and encodes no data.">
+</picture>
+
+<sub>`FIG. 02` **Data:** 342 contributions on 33 of 365 days; peak 8 December 2026 with 117; longest streak 7 days, 11 December 2026 to 17 December 2026. One mark per day in Monday-first weeks, squares sized by contributions, bars for weekly totals. **Decorative:** the scan line.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/network-dark-static.svg">
@@ -93,9 +101,9 @@ Git · GitHub Actions · Maven · JUnit · Vitest · node:test · Puppeteer · C
   <img src="assets/network-light.svg" width="100%" alt="Passing network of MNP1303's GitHub contributions over the last 12 months: 342 contributions on 33 active days between 1 January 2026 and 20 December 2026; busiest month December 2026 (241); most active weekday Tuesday; longest streak 7 days. Each month is a node sized by its contributions, placed left to right by month and top to bottom by its average weekday; ticks along the bottom of the pitch mark each active day; lines join each active month to the next and months with a similar weekly rhythm. A moving ball in the animated version is decorative and encodes no data.">
 </picture>
 
-**Real data.** 342 contributions on 33 active days between 1 January 2026 and 20 December 2026; busiest month December 2026 (241); most active weekday Tuesday; longest streak 7 days. Each node is a month, sized by contributions and placed by month (across) and average weekday (down). Solid passes join consecutive active months; dashed long balls join months with a similar weekly rhythm.  
-**Decorative.** The moving ball is animation only and encodes nothing.  
-<sub>Rebuilt daily from the public contribution calendar by [a GitHub Actions workflow](.github/workflows/passing-network.yml). Snapshot: [data/contributions.json](data/contributions.json) · renderer: [src/network.ts](src/network.ts).</sub>
+<sub>`FIG. 03` **Data:** 342 contributions on 33 active days between 1 January 2026 and 20 December 2026; busiest month December 2026 (241); most active weekday Tuesday; longest streak 7 days. Each node is an active month, sized by contributions and placed by month (across) and average weekday (down); passes run to the next active month, dashed long balls join months with a similar weekly rhythm. **Decorative:** the moving ball.</sub>
+
+<sub>Rebuilt daily by [a GitHub Actions workflow](.github/workflows/passing-network.yml) from [data/contributions.json](data/contributions.json) · renderers: [src/calendar.ts](src/calendar.ts), [src/network.ts](src/network.ts).</sub>
 
 ## 04 — Also on GitHub
 
