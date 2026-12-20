@@ -1,0 +1,137 @@
+{
+  "identity": {
+    "displayName": "MNP1303",
+    "githubLogin": "MNP1303",
+    "monogramLabel": "MCL",
+    "concept": "MCL / SYSTEMS",
+    "role": "Computer Science @ UCL",
+    "taglineLines": ["Building at the intersection of", "systems, software and design."],
+    "cities": [
+      { "name": "Seoul", "code": "SEL", "lat": 37.5665, "lon": 126.978 },
+      { "name": "London", "code": "LDN", "lat": 51.5074, "lon": -0.1278 }
+    ]
+  },
+  "contact": {
+    "github": "https://github.com/MNP1303",
+    "linkedin": null,
+    "cv": null,
+    "email": null,
+    "website": null
+  },
+  "projects": [
+    {
+      "name": "PAY-R",
+      "kind": "Local-first charity CRM and grant discovery",
+      "context": "Team project · 2026",
+      "recognition": null,
+      "summary": "A local-first grant desk for charities. Grant opportunities are sourced, scored against the charity's profile and drafted with a locally hosted model, while contacts, a follow-up diary and the application pipeline stay on the charity's own machine.",
+      "contribution": "I own the apps: the Windows and macOS desktop app (grant search, pipeline kanban, people and diary, draft review) and the phone companion, with business-card scanning, dictated contact notes and pairing to the desktop over Wi-Fi.",
+      "stack": ["Tauri 2", "React", "TypeScript", "React Native", "TanStack Query", "Vitest"],
+      "visibility": "private",
+      "privateNote": "Private team repository",
+      "links": []
+    },
+    {
+      "name": "Kin",
+      "kind": "Communication support for people with aphasia",
+      "context": "FutureMakers hackathon · 2026",
+      "recognition": "Hackathon winner",
+      "summary": "A mobile-first web app for a stroke survivor with aphasia. Speak turns a few word cards into three sentence suggestions to choose from; Listen and Help me understand turn speech, price tags, photos and short videos into plain words. Nothing is spoken without the user's own tap.",
+      "contribution": null,
+      "stack": ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Claude API", "Supabase Edge Functions"],
+      "visibility": "private",
+      "privateNote": "Private hackathon repository",
+      "links": []
+    },
+    {
+      "name": "Student Grade Management System",
+      "kind": "REST backend for grades and progression",
+      "context": "UCL COMP0010 group coursework · 2026",
+      "recognition": null,
+      "summary": "A Spring Boot backend for students, modules, grades and registrations, exposed as REST APIs with OpenAPI documentation. Every push runs the test suite, Checkstyle, SpotBugs and JaCoCo coverage in GitHub Actions.",
+      "contribution": "I built the student progression rules and report, the student results endpoint with academic-year filtering, and the validation and API documentation for adding grades, each with its tests.",
+      "stack": ["Java 17", "Spring Boot", "Spring Data JPA", "JUnit 5", "Maven", "GitHub Actions"],
+      "visibility": "private",
+      "privateNote": "Private coursework repository, not published",
+      "links": []
+    },
+    {
+      "name": "IRL Career Mode",
+      "kind": "Personal football tracking",
+      "context": "Personal project · 2026",
+      "recognition": null,
+      "summary": "A career mode for the football you actually play. Log matches, paint where you played on the pitch and watch a player card develop from what you recorded. The career is a pure replay of the match log, so derived numbers are never stored and cannot go stale. Guest mode saves to the browser; optional Supabase accounts sync across devices through an offline outbox, with row-level security.",
+      "contribution": null,
+      "stack": ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Zod", "Vitest"],
+      "visibility": "public",
+      "privateNote": null,
+      "links": [{ "label": "Repository", "url": "https://github.com/MNP1303/IRL-Career-Mode" }]
+    },
+    {
+      "name": "ChatGPT Bulk Deletion",
+      "kind": "Browser extension",
+      "context": "Personal project · 2026",
+      "recognition": null,
+      "summary": "A Manifest V3 Chrome extension to select, review and delete ChatGPT chats in one batch. It requests no permissions, sends only the single-chat delete request ChatGPT itself uses, and is covered by unit tests and headless-Chrome end-to-end tests against a mock sidebar.",
+      "contribution": null,
+      "stack": ["TypeScript", "Chrome MV3", "esbuild", "Puppeteer", "node:test"],
+      "visibility": "public",
+      "privateNote": null,
+      "links": [{ "label": "Repository", "url": "https://github.com/MNP1303/chatgpt-bulk-delete" }]
+    }
+  ],
+  "moreProjects": [
+    { "label": "WorldLab", "url": "https://github.com/MNP1303/WorldLab", "note": "A room's measurements as a 3D scene you can walk through and edit by description" },
+    { "label": "Keepsake", "url": "https://github.com/MNP1303/keepsake", "note": "Thank-you notes as 3D keepsakes with the Tripo API, Tripo Hackathon @ UCLA" },
+    { "label": "Tetris-AI", "url": "https://github.com/MNP1303/Tetris-AI", "note": "A heuristic agent for a modified Tetris in plain Python" },
+    { "label": "Tree-Complexity-Analysis", "url": "https://github.com/MNP1303/Tree-Complexity-Analysis", "note": "Group benchmark of balanced search trees, with my LLRB implementation" },
+    { "label": "TBC-Vaccine-Bioreactor", "url": "https://github.com/MNP1303/TBC-Vaccine-Bioreactor", "note": "Group bioreactor prototype, with my embedded PID control for temperature and pH" }
+  ],
+  "toolkit": [
+    {
+      "title": "Systems and algorithms",
+      "items": ["C++", "Python", "Java", "Balanced search trees (LLRB)", "Complexity benchmarking", "Heuristic search", "PID control"],
+      "evidence": [
+        { "label": "Tree-Complexity-Analysis", "url": "https://github.com/MNP1303/Tree-Complexity-Analysis" },
+        { "label": "Tetris-AI", "url": "https://github.com/MNP1303/Tetris-AI" },
+        { "label": "TBC-Vaccine-Bioreactor", "url": "https://github.com/MNP1303/TBC-Vaccine-Bioreactor" }
+      ]
+    },
+    {
+      "title": "Backend engineering",
+      "items": ["Java 17", "Spring Boot", "REST API design", "OpenAPI", "JPA", "PostgreSQL", "Supabase and row-level security", "Zod"],
+      "evidence": [
+        { "label": "IRL-Career-Mode", "url": "https://github.com/MNP1303/IRL-Career-Mode" }
+      ]
+    },
+    {
+      "title": "Frontend and product development",
+      "items": ["TypeScript", "React", "Next.js", "Astro", "Tailwind CSS", "three.js and React Three Fiber", "GSAP", "Tauri 2", "React Native", "Chrome extensions (MV3)"],
+      "evidence": [
+        { "label": "WorldLab", "url": "https://github.com/MNP1303/WorldLab" },
+        { "label": "Keepsake", "url": "https://github.com/MNP1303/keepsake" },
+        { "label": "chatgpt-bulk-delete", "url": "https://github.com/MNP1303/chatgpt-bulk-delete" }
+      ]
+    },
+    {
+      "title": "Infrastructure and tooling",
+      "items": ["Git", "GitHub Actions", "Maven", "JUnit", "Vitest", "node:test", "Puppeteer", "Checkstyle", "SpotBugs", "JaCoCo", "ESLint", "Vite", "esbuild"],
+      "evidence": [
+        { "label": "chatgpt-bulk-delete", "url": "https://github.com/MNP1303/chatgpt-bulk-delete" },
+        { "label": "this profile's renderer", "url": "https://github.com/MNP1303/MNP1303/tree/main/src" }
+      ]
+    }
+  ],
+  "interests": [
+    { "label": "Football", "note": "the shape of the passing network above" },
+    { "label": "Music", "note": null },
+    { "label": "Mathematics", "note": null },
+    { "label": "Interface design", "note": null },
+    { "label": "Building software", "note": null }
+  ],
+  "network": {
+    "months": 12,
+    "similarityThreshold": 0.9,
+    "maxSimilarityLinks": 4
+  }
+}

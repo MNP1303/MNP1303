@@ -1,0 +1,20 @@
+{
+  "name": "mnp1303-profile",
+  "private": true,
+  "description": "GitHub profile README for MNP1303, with a generated contribution passing network.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "fetch": "node src/fetch.ts",
+    "build": "node src/build.ts",
+    "test": "node --test",
+    "typecheck": "tsc",
+    "check": "tsc && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
