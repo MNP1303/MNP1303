@@ -89,19 +89,19 @@ Two drawings of the same public contribution calendar, rebuilt every day. Everyt
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/calendar-dark-static.svg">
   <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/calendar-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/calendar-dark.svg">
-  <img src="assets/calendar-light.svg" width="100%" alt="Season calendar of MNP1303's GitHub contributions from 21 December 2025 to 23 December 2026: 344 contributions on 33 of 368 days; peak 8 December 2026 with 117; longest streak 7 days, 11 December 2026 to 17 December 2026. Each day is a mark in Monday-first weeks, a square sized by contributions or a dot for none, with weekly totals as bars underneath. A line sweeping across the animated version is decorative and encodes no data.">
+  <img src="assets/calendar-light.svg" width="100%" alt="Season calendar of MNP1303's GitHub contributions from 21 December 2025 to 24 December 2026: 347 contributions on 34 of 369 days; peak 8 December 2026 with 117; longest streak 7 days, 11 December 2026 to 17 December 2026. Each day is a mark in Monday-first weeks, a square sized by contributions or a dot for none, with weekly totals as bars underneath. A line sweeping across the animated version is decorative and encodes no data.">
 </picture>
 
-<sub>`FIG. 02` **Data:** 344 contributions on 33 of 368 days; peak 8 December 2026 with 117; longest streak 7 days, 11 December 2026 to 17 December 2026. One mark per day in Monday-first weeks, squares sized by contributions, bars for weekly totals. **Decorative:** the scan line.</sub>
+<sub>`FIG. 02` **Data:** 347 contributions on 34 of 369 days; peak 8 December 2026 with 117; longest streak 7 days, 11 December 2026 to 17 December 2026. One mark per day in Monday-first weeks, squares sized by contributions, bars for weekly totals. **Decorative:** the scan line.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/network-dark-static.svg">
   <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/network-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg">
-  <img src="assets/network-light.svg" width="100%" alt="Passing network of MNP1303's GitHub contributions over the last 12 months: 344 contributions on 33 active days between 1 January 2026 and 23 December 2026; busiest month December 2026 (243); most active weekday Tuesday; longest streak 7 days. Each month is a node sized by its contributions, placed left to right by month and top to bottom by its average weekday; ticks along the bottom of the pitch mark each active day; lines join each active month to the next and months with a similar weekly rhythm. A moving ball in the animated version is decorative and encodes no data.">
+  <img src="assets/network-light.svg" width="100%" alt="Passing network of MNP1303's GitHub contributions over the last 12 months: 347 contributions on 34 active days between 1 January 2026 and 24 December 2026; busiest month December 2026 (246); most active weekday Tuesday; longest streak 7 days. Each month is a node sized by its contributions, placed left to right by month and top to bottom by its average weekday; ticks along the bottom of the pitch mark each active day; lines join each active month to the next and months with a similar weekly rhythm. A moving ball in the animated version is decorative and encodes no data.">
 </picture>
 
-<sub>`FIG. 03` **Data:** 344 contributions on 33 active days between 1 January 2026 and 23 December 2026; busiest month December 2026 (243); most active weekday Tuesday; longest streak 7 days. Each node is an active month, sized by contributions and placed by month (across) and average weekday (down); passes run to the next active month, dashed long balls join months with a similar weekly rhythm. **Decorative:** the moving ball.</sub>
+<sub>`FIG. 03` **Data:** 347 contributions on 34 active days between 1 January 2026 and 24 December 2026; busiest month December 2026 (246); most active weekday Tuesday; longest streak 7 days. Each node is an active month, sized by contributions and placed by month (across) and average weekday (down); passes run to the next active month, dashed long balls join months with a similar weekly rhythm. **Decorative:** the moving ball.</sub>
 
 <sub>Rebuilt daily by [a GitHub Actions workflow](.github/workflows/passing-network.yml) from [data/contributions.json](data/contributions.json) · renderers: [src/calendar.ts](src/calendar.ts), [src/network.ts](src/network.ts).</sub>
 
