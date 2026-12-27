@@ -1,15 +1,8 @@
 {
   "login": "MNP1303",
-  "fetchedAt": "2026-12-26T11:44:53.806Z",
+  "fetchedAt": "2026-12-27T11:51:54.228Z",
   "source": "GitHub GraphQL API: user.contributionsCollection.contributionCalendar",
   "days": [
-    {"date":"2025-12-21","count":0},
-    {"date":"2025-12-22","count":0},
-    {"date":"2025-12-23","count":0},
-    {"date":"2025-12-24","count":0},
-    {"date":"2025-12-25","count":0},
-    {"date":"2025-12-26","count":0},
-    {"date":"2025-12-27","count":0},
     {"date":"2025-12-28","count":0},
     {"date":"2025-12-29","count":0},
     {"date":"2025-12-30","count":0},
@@ -364,7 +357,7 @@
     {"date":"2026-12-14","count":7},
     {"date":"2026-12-15","count":4},
     {"date":"2026-12-16","count":6},
-    {"date":"2026-12-17","count":5},
+    {"date":"2026-12-17","count":4},
     {"date":"2026-12-18","count":0},
     {"date":"2026-12-19","count":0},
     {"date":"2026-12-20","count":6},
@@ -373,6 +366,7 @@
     {"date":"2026-12-23","count":3},
     {"date":"2026-12-24","count":2},
     {"date":"2026-12-25","count":0},
-    {"date":"2026-12-26","count":0}
+    {"date":"2026-12-26","count":4},
+    {"date":"2026-12-27","count":1}
   ]
 }
